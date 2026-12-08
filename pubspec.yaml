@@ -14,6 +14,7 @@ dependencies:
   flutter_riverpod: ^3.5.0
   audioplayers: ^6.8.1
   shared_preferences: ^2.5.6
+  rive: ^0.14.11
 
 dev_dependencies:
   flutter_test:
@@ -22,6 +23,10 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+
+  assets:
+    - assets/rive/home.riv
+    - assets/rive/star_pop.riv
 
   # Voice and SFX are disabled by default so the MVP runs without media files.
   # To turn them on:

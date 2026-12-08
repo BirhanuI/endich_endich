@@ -31,17 +31,17 @@ abstract final class GameCatalog {
   static final List<GameEntry> entries = <GameEntry>[
     GameEntry(
       id: 'alphabet',
-      label: 'ABC',
+      label: 'Alphabet',
       icon: Icons.sort_by_alpha_rounded,
-      colors: const [AppColors.sky, AppColors.skyDeep],
+      colors: const [Color(0xFFFFC94D), Color(0xFFF08A24)],
       deck: AlphabetDeck.deck,
     ),
     // Same engine, different deck: flip isLocked to launch "Pop the Number".
     GameEntry(
       id: 'numbers',
-      label: '123',
+      label: 'Numbers',
       icon: Icons.onetwothree_rounded,
-      colors: const [AppColors.sunny, Color(0xFFFF9F1C)],
+      colors: const [Color(0xFFC077F1), Color(0xFF8650DE)],
       deck: NumberDeck.deck,
       isLocked: true,
     ),
@@ -49,14 +49,14 @@ abstract final class GameCatalog {
       id: 'words',
       label: 'Words',
       icon: Icons.chat_bubble_rounded,
-      colors: [AppColors.mint, Color(0xFF1B9E74)],
+      colors: [Color(0xFF59C9FA), Color(0xFF278FD8)],
       isLocked: true,
     ),
     const GameEntry(
       id: 'math',
       label: 'Math',
       icon: Icons.calculate_rounded,
-      colors: [AppColors.grape, Color(0xFF6A46E8)],
+      colors: [Color(0xFF7EDB68), Color(0xFF34AE59)],
       isLocked: true,
     ),
   ];

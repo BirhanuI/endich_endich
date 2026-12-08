@@ -1,0 +1,798 @@
+<Rive version="1" kind="fragment">
+    <Artboard defaultStateMachineId="0:7" viewModelId="0:130" viewModelInstanceId="0:137"
+              styleId="0:5" width="1024" height="768" name="Home" id="0:2">
+
+        <LayoutComponentStyle name="Artboard Style" id="0:5"/>
+
+        <Fill name="Background">
+            <SolidColor colorValue="FFFFF8EC" name="Color"/>
+        </Fill>
+
+        <!-- Root: header on top, 2x2 game grid filling the rest -->
+        <LayoutComponent name="Root" styleId="0:11" id="0:10">
+            <LayoutComponentStyle flexDirectionValue="column" gapVertical="24"
+                                  paddingLeft="40" paddingRight="40" paddingTop="40" paddingBottom="40"
+                                  layoutWidthScaleType="fill" layoutHeightScaleType="fill"
+                                  name="Root Style" id="0:11"/>
+
+            <LayoutComponent name="Header" styleId="0:13" id="0:12">
+                <LayoutComponentStyle flexDirectionValue="row" layoutAlignmentType="spaceBetweenCenter"
+                                      layoutWidthScaleType="fill" layoutHeightScaleType="hug"
+                                      name="Header Style" id="0:13"/>
+
+                <LayoutComponent name="Identity" styleId="0:15" id="0:14">
+                    <LayoutComponentStyle flexDirectionValue="row" layoutAlignmentType="centerLeft"
+                                          gapHorizontal="18"
+                                          layoutWidthScaleType="hug" layoutHeightScaleType="hug"
+                                          name="Identity Style" id="0:15"/>
+
+                    <LayoutComponent clip="false" width="72" height="72" styleId="0:17" name="Badge" id="0:16">
+                        <LayoutComponentStyle layoutWidthScaleType="fixed" layoutHeightScaleType="fixed"
+                                              cornerRadiusTL="36" name="Badge Style" id="0:17"/>
+                        <Fill name="Fill">
+                            <LinearGradient startX="0" startY="0" endX="72" endY="72" name="Gradient">
+                                <GradientStop colorValue="FFFFC02E" position="0" name="Start"/>
+                                <GradientStop colorValue="FFFF9F1C" position="1" name="End"/>
+                            </LinearGradient>
+                        </Fill>
+                        <Node name="Sparkle Art">
+                            <Shape x="36" y="36" name="Sparkle" id="0:19">
+                                <Star width="34" height="34" points="4" innerRadius="0.24"
+                                      cornerRadius="2" name="Path"/>
+                                <Fill name="Fill">
+                                    <SolidColor colorValue="FFFFFFFF" name="Color"/>
+                                </Fill>
+                            </Shape>
+                        </Node>
+                    </LayoutComponent>
+
+                    <LayoutComponent name="Title Block" styleId="0:21" id="0:20">
+                        <LayoutComponentStyle flexDirectionValue="column" layoutAlignmentType="centerLeft"
+                                              layoutWidthScaleType="hug" layoutHeightScaleType="hug"
+                                              name="Title Block Style" id="0:21"/>
+
+                        <Text name="Title" id="0:22">
+                            <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug"
+                                               name="Title Layout"/>
+                            <TextStylePaint fontSize="34" letterSpacing="0.2" fontAssetId="0:170"
+                                            name="Title Style" id="0:23">
+                                <TextStyleAxis tag="2003265652" axisValue="900" name="Weight"/>
+                                <Fill name="Fill">
+                                    <SolidColor colorValue="FF2A3550" name="Color"/>
+                                </Fill>
+                            </TextStylePaint>
+                            <TextValueRun styleId="0:23" text="Endich Endich" name="Run"/>
+                        </Text>
+
+                        <Text name="Subtitle" id="0:25">
+                            <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug"
+                                               name="Subtitle Layout"/>
+                            <TextStylePaint fontSize="17" letterSpacing="0.4" fontAssetId="0:170"
+                                            name="Subtitle Style" id="0:26">
+                                <TextStyleAxis tag="2003265652" axisValue="700" name="Weight"/>
+                                <Fill name="Fill">
+                                    <SolidColor colorValue="8C2A3550" name="Color"/>
+                                </Fill>
+                            </TextStylePaint>
+                            <TextValueRun styleId="0:26" text="Play &amp; learn" name="Run"/>
+                        </Text>
+                    </LayoutComponent>
+                </LayoutComponent>
+
+                <LayoutComponent name="Star Pill" styleId="0:31" id="0:30">
+                    <LayoutComponentStyle flexDirectionValue="row" layoutAlignmentType="centerLeft"
+                                          gapHorizontal="10"
+                                          paddingLeft="20" paddingRight="22" paddingTop="12" paddingBottom="12"
+                                          cornerRadiusTL="30"
+                                          layoutWidthScaleType="hug" layoutHeightScaleType="hug"
+                                          name="Star Pill Style" id="0:31"/>
+                    <Fill name="Fill">
+                        <SolidColor colorValue="FFFFFFFF" name="Color"/>
+                    </Fill>
+                    <SemanticData role="text" label="Stars earned"/>
+
+                    <LayoutComponent width="30" height="30" styleId="0:33" name="Star Icon" id="0:32">
+                        <LayoutComponentStyle layoutWidthScaleType="fixed" layoutHeightScaleType="fixed"
+                                              name="Star Icon Style" id="0:33"/>
+                        <Node name="Star Art">
+                            <Shape x="15" y="15" name="Star" id="0:34">
+                                <Star width="30" height="30" points="5" innerRadius="0.5"
+                                      cornerRadius="2" name="Path"/>
+                                <Fill name="Fill">
+                                    <SolidColor colorValue="FFFFB300" name="Color"/>
+                                </Fill>
+                            </Shape>
+                        </Node>
+                    </LayoutComponent>
+
+                    <Text name="Count" id="0:36">
+                        <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug"
+                                           name="Count Layout"/>
+                        <TextStylePaint fontSize="24" fontAssetId="0:170" name="Count Style" id="0:37">
+                            <TextStyleAxis tag="2003265652" axisValue="900" name="Weight"/>
+                            <Fill name="Fill">
+                                <SolidColor colorValue="FF2A3550" name="Color"/>
+                            </Fill>
+                        </TextStylePaint>
+                        <TextValueRun styleId="0:37" text="0" name="Run">
+                            <DataBindContext sourcePathIds="0:130-0:200" propertyKey="268"
+                                             converterId="0:171"/>
+                        </TextValueRun>
+                    </Text>
+                </LayoutComponent>
+            </LayoutComponent>
+
+            <LayoutComponent name="Grid" styleId="0:41" id="0:40">
+                <LayoutComponentStyle layoutTypeValue="grid"
+                                      gapHorizontal="20" gapVertical="20"
+                                      layoutWidthScaleType="fill" layoutHeightScaleType="fill"
+                                      name="Grid Style" id="0:41"/>
+                <GridTrack collection="template-columns" trackType="fr" trackValue="1" name="Column 1"/>
+                <GridTrack collection="template-columns" trackType="fr" trackValue="1" name="Column 2"/>
+                <GridTrack collection="template-rows" trackType="fr" trackValue="1" name="Row 1"/>
+                <GridTrack collection="template-rows" trackType="fr" trackValue="1" name="Row 2"/>
+
+                <!-- ABC -->
+                <LayoutComponent clip="true" styleId="0:51" name="ABC Tile" id="0:50">
+                    <LayoutComponentStyle flexDirectionValue="column" layoutAlignmentType="center"
+                                          gapVertical="12" cornerRadiusTL="36"
+                                          layoutWidthScaleType="fill" layoutHeightScaleType="fill"
+                                          name="ABC Tile Style" id="0:51"/>
+                    <ComponentOrigin originX="0.5" originY="0.5" name="Origin"/>
+                    <Fill name="Fill">
+                        <LinearGradient startX="0" startY="0" endX="462" endY="286" name="Gradient">
+                            <GradientStop colorValue="FF35B5F0" position="0" name="Start"/>
+                            <GradientStop colorValue="FF1E8FCC" position="1" name="End"/>
+                        </LinearGradient>
+                    </Fill>
+                    <SemanticData role="button" label="ABC games"/>
+
+                    <LayoutComponent width="96" height="96" styleId="0:53" name="ABC Icon" id="0:52">
+                        <LayoutComponentStyle layoutWidthScaleType="fixed" layoutHeightScaleType="fixed"
+                                              name="ABC Icon Style" id="0:53"/>
+                        <Node name="Card Art">
+                            <Shape x="48" y="48" name="Card Middle">
+                                <Rectangle width="22" height="34" cornerRadiusTL="5" name="Path"/>
+                                <Fill name="Fill">
+                                    <SolidColor colorValue="FFFFFFFF" name="Color"/>
+                                </Fill>
+                            </Shape>
+                            <Shape x="66" y="49" name="Card Right">
+                                <Rectangle width="20" height="28" rotation="0.14" cornerRadiusTL="5" name="Path"/>
+                                <Fill name="Fill">
+                                    <SolidColor colorValue="D9FFFFFF" name="Color"/>
+                                </Fill>
+                            </Shape>
+                            <Shape x="30" y="49" name="Card Left">
+                                <Rectangle width="20" height="28" rotation="-0.14" cornerRadiusTL="5" name="Path"/>
+                                <Fill name="Fill">
+                                    <SolidColor colorValue="D9FFFFFF" name="Color"/>
+                                </Fill>
+                            </Shape>
+                        </Node>
+                    </LayoutComponent>
+
+                    <Text name="ABC Label" id="0:55">
+                        <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug"
+                                           name="ABC Label Layout"/>
+                        <TextStylePaint fontSize="42" letterSpacing="1.5" fontAssetId="0:170"
+                                        name="ABC Label Style" id="0:56">
+                            <TextStyleAxis tag="2003265652" axisValue="900" name="Weight"/>
+                            <Fill name="Fill">
+                                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+                            </Fill>
+                        </TextStylePaint>
+                        <TextValueRun styleId="0:56" text="ABC" name="Run"/>
+                    </Text>
+                </LayoutComponent>
+
+                <!-- Numbers (locked) -->
+                <LayoutComponent clip="true" styleId="0:61" name="Numbers Tile" id="0:60">
+                    <LayoutComponentStyle flexDirectionValue="column" layoutAlignmentType="center"
+                                          gapVertical="12" cornerRadiusTL="36"
+                                          layoutWidthScaleType="fill" layoutHeightScaleType="fill"
+                                          name="Numbers Tile Style" id="0:61"/>
+                    <ComponentOrigin originX="0.5" originY="0.5" name="Origin"/>
+                    <Fill name="Fill">
+                        <LinearGradient startX="0" startY="0" endX="462" endY="286" name="Gradient">
+                            <GradientStop colorValue="FFFFC02E" position="0" name="Start"/>
+                            <GradientStop colorValue="FFFF9F1C" position="1" name="End"/>
+                        </LinearGradient>
+                    </Fill>
+                    <SemanticData role="button" label="123 games, coming soon"/>
+
+                    <LayoutComponent width="96" height="96" styleId="0:63" name="Numbers Icon" id="0:62">
+                        <LayoutComponentStyle layoutWidthScaleType="fixed" layoutHeightScaleType="fixed"
+                                              name="Numbers Icon Style" id="0:63"/>
+                        <Node name="Die Art">
+                            <Shape name="Pips">
+                                <Ellipse x="36" y="36" width="9" height="9" name="Pip"/>
+                                <Ellipse x="60" y="36" width="9" height="9" name="Pip"/>
+                                <Ellipse x="48" y="48" width="9" height="9" name="Pip"/>
+                                <Ellipse x="36" y="60" width="9" height="9" name="Pip"/>
+                                <Ellipse x="60" y="60" width="9" height="9" name="Pip"/>
+                                <Fill name="Fill">
+                                    <SolidColor colorValue="FFFF9F1C" name="Color"/>
+                                </Fill>
+                            </Shape>
+                            <Shape x="48" y="48" name="Die">
+                                <Rectangle width="62" height="62" cornerRadiusTL="14" name="Path"/>
+                                <Fill name="Fill">
+                                    <SolidColor colorValue="FFFFFFFF" name="Color"/>
+                                </Fill>
+                            </Shape>
+                        </Node>
+                    </LayoutComponent>
+
+                    <Text name="Numbers Label" id="0:65">
+                        <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug"
+                                           name="Numbers Label Layout"/>
+                        <TextStylePaint fontSize="42" letterSpacing="1.5" fontAssetId="0:170"
+                                        name="Numbers Label Style" id="0:66">
+                            <TextStyleAxis tag="2003265652" axisValue="900" name="Weight"/>
+                            <Fill name="Fill">
+                                <SolidColor colorValue="FF2A3550" name="Color"/>
+                            </Fill>
+                        </TextStylePaint>
+                        <TextValueRun styleId="0:66" text="123" name="Run"/>
+                    </Text>
+
+                    <LayoutComponent width="40" height="40" styleId="0:92" name="Lock" id="0:91">
+                        <LayoutComponentStyle layoutWidthScaleType="fixed" layoutHeightScaleType="fixed"
+                                              positionTypeValue="absolute"
+                                              positionTop="16" positionTopUnitsValue="points"
+                                              positionRight="16" positionRightUnitsValue="points"
+                                              cornerRadiusTL="20" name="Lock Style" id="0:92"/>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="E6FFFFFF" name="Color"/>
+                        </Fill>
+                        <Node name="Lock Art">
+                            <Shape x="20" y="25" name="Body">
+                                <Rectangle width="19" height="13" cornerRadiusTL="3" name="Path"/>
+                                <Fill name="Fill">
+                                    <SolidColor colorValue="8C2A3550" name="Color"/>
+                                </Fill>
+                            </Shape>
+                            <Shape x="20" y="17" name="Shackle">
+                                <Rectangle width="14" height="15" cornerRadiusTL="7" cornerRadiusTR="7"
+                                           name="Path"/>
+                                <Stroke thickness="2.4" position="inside" name="Stroke">
+                                    <SolidColor colorValue="8C2A3550" name="Color"/>
+                                </Stroke>
+                            </Shape>
+                        </Node>
+                    </LayoutComponent>
+                </LayoutComponent>
+
+                <!-- Words (locked) -->
+                <LayoutComponent clip="true" styleId="0:71" name="Words Tile" id="0:70">
+                    <LayoutComponentStyle flexDirectionValue="column" layoutAlignmentType="center"
+                                          gapVertical="12" cornerRadiusTL="36"
+                                          layoutWidthScaleType="fill" layoutHeightScaleType="fill"
+                                          name="Words Tile Style" id="0:71"/>
+                    <ComponentOrigin originX="0.5" originY="0.5" name="Origin"/>
+                    <Fill name="Fill">
+                        <LinearGradient startX="0" startY="0" endX="462" endY="286" name="Gradient">
+                            <GradientStop colorValue="FF35C08F" position="0" name="Start"/>
+                            <GradientStop colorValue="FF1B9E74" position="1" name="End"/>
+                        </LinearGradient>
+                    </Fill>
+                    <SemanticData role="button" label="Words games, coming soon"/>
+
+                    <LayoutComponent width="96" height="96" styleId="0:73" name="Words Icon" id="0:72">
+                        <LayoutComponentStyle layoutWidthScaleType="fixed" layoutHeightScaleType="fixed"
+                                              name="Words Icon Style" id="0:73"/>
+                        <Node name="Bubble Art">
+                            <Shape name="Dots">
+                                <Ellipse x="36" y="42" width="8" height="8" name="Dot"/>
+                                <Ellipse x="48" y="42" width="8" height="8" name="Dot"/>
+                                <Ellipse x="60" y="42" width="8" height="8" name="Dot"/>
+                                <Fill name="Fill">
+                                    <SolidColor colorValue="FF1B9E74" name="Color"/>
+                                </Fill>
+                            </Shape>
+                            <Shape x="48" y="42" name="Bubble">
+                                <Rectangle width="66" height="46" cornerRadiusTL="16" name="Path"/>
+                                <Fill name="Fill">
+                                    <SolidColor colorValue="FFFFFFFF" name="Color"/>
+                                </Fill>
+                            </Shape>
+                            <Shape name="Bubble Tail">
+                                <PointsPath name="Path">
+                                    <StraightVertex x="34" y="58"/>
+                                    <StraightVertex x="34" y="76"/>
+                                    <StraightVertex x="52" y="62"/>
+                                </PointsPath>
+                                <Fill name="Fill">
+                                    <SolidColor colorValue="FFFFFFFF" name="Color"/>
+                                </Fill>
+                            </Shape>
+                        </Node>
+                    </LayoutComponent>
+
+                    <Text name="Words Label" id="0:75">
+                        <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug"
+                                           name="Words Label Layout"/>
+                        <TextStylePaint fontSize="42" letterSpacing="1" fontAssetId="0:170"
+                                        name="Words Label Style" id="0:76">
+                            <TextStyleAxis tag="2003265652" axisValue="900" name="Weight"/>
+                            <Fill name="Fill">
+                                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+                            </Fill>
+                        </TextStylePaint>
+                        <TextValueRun styleId="0:76" text="Words" name="Run"/>
+                    </Text>
+
+                    <LayoutComponent width="40" height="40" styleId="0:94" name="Lock" id="0:93">
+                        <LayoutComponentStyle layoutWidthScaleType="fixed" layoutHeightScaleType="fixed"
+                                              positionTypeValue="absolute"
+                                              positionTop="16" positionTopUnitsValue="points"
+                                              positionRight="16" positionRightUnitsValue="points"
+                                              cornerRadiusTL="20" name="Lock Style" id="0:94"/>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="E6FFFFFF" name="Color"/>
+                        </Fill>
+                        <Node name="Lock Art">
+                            <Shape x="20" y="25" name="Body">
+                                <Rectangle width="19" height="13" cornerRadiusTL="3" name="Path"/>
+                                <Fill name="Fill">
+                                    <SolidColor colorValue="8C2A3550" name="Color"/>
+                                </Fill>
+                            </Shape>
+                            <Shape x="20" y="17" name="Shackle">
+                                <Rectangle width="14" height="15" cornerRadiusTL="7" cornerRadiusTR="7"
+                                           name="Path"/>
+                                <Stroke thickness="2.4" position="inside" name="Stroke">
+                                    <SolidColor colorValue="8C2A3550" name="Color"/>
+                                </Stroke>
+                            </Shape>
+                        </Node>
+                    </LayoutComponent>
+                </LayoutComponent>
+
+                <!-- Math (locked) -->
+                <LayoutComponent clip="true" styleId="0:81" name="Math Tile" id="0:80">
+                    <LayoutComponentStyle flexDirectionValue="column" layoutAlignmentType="center"
+                                          gapVertical="12" cornerRadiusTL="36"
+                                          layoutWidthScaleType="fill" layoutHeightScaleType="fill"
+                                          name="Math Tile Style" id="0:81"/>
+                    <ComponentOrigin originX="0.5" originY="0.5" name="Origin"/>
+                    <Fill name="Fill">
+                        <LinearGradient startX="0" startY="0" endX="462" endY="286" name="Gradient">
+                            <GradientStop colorValue="FF8C6BFF" position="0" name="Start"/>
+                            <GradientStop colorValue="FF6A46E8" position="1" name="End"/>
+                        </LinearGradient>
+                    </Fill>
+                    <SemanticData role="button" label="Math games, coming soon"/>
+
+                    <LayoutComponent width="96" height="96" styleId="0:83" name="Math Icon" id="0:82">
+                        <LayoutComponentStyle layoutWidthScaleType="fixed" layoutHeightScaleType="fixed"
+                                              name="Math Icon Style" id="0:83"/>
+                        <Node name="Calculator Art">
+                            <Shape name="Keys">
+                                <Ellipse x="37" y="44" width="8" height="8" name="Key"/>
+                                <Ellipse x="48" y="44" width="8" height="8" name="Key"/>
+                                <Ellipse x="59" y="44" width="8" height="8" name="Key"/>
+                                <Ellipse x="37" y="56" width="8" height="8" name="Key"/>
+                                <Ellipse x="48" y="56" width="8" height="8" name="Key"/>
+                                <Ellipse x="59" y="56" width="8" height="8" name="Key"/>
+                                <Fill name="Fill">
+                                    <SolidColor colorValue="FF6A46E8" name="Color"/>
+                                </Fill>
+                            </Shape>
+                            <Shape x="48" y="26" name="Screen">
+                                <Rectangle width="38" height="12" cornerRadiusTL="4" name="Path"/>
+                                <Fill name="Fill">
+                                    <SolidColor colorValue="FF6A46E8" name="Color"/>
+                                </Fill>
+                            </Shape>
+                            <Shape x="48" y="48" name="Calculator">
+                                <Rectangle width="54" height="66" cornerRadiusTL="12" name="Path"/>
+                                <Fill name="Fill">
+                                    <SolidColor colorValue="FFFFFFFF" name="Color"/>
+                                </Fill>
+                            </Shape>
+                        </Node>
+                    </LayoutComponent>
+
+                    <Text name="Math Label" id="0:85">
+                        <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug"
+                                           name="Math Label Layout"/>
+                        <TextStylePaint fontSize="42" letterSpacing="1" fontAssetId="0:170"
+                                        name="Math Label Style" id="0:86">
+                            <TextStyleAxis tag="2003265652" axisValue="900" name="Weight"/>
+                            <Fill name="Fill">
+                                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+                            </Fill>
+                        </TextStylePaint>
+                        <TextValueRun styleId="0:86" text="Math" name="Run"/>
+                    </Text>
+
+                    <LayoutComponent width="40" height="40" styleId="0:96" name="Lock" id="0:95">
+                        <LayoutComponentStyle layoutWidthScaleType="fixed" layoutHeightScaleType="fixed"
+                                              positionTypeValue="absolute"
+                                              positionTop="16" positionTopUnitsValue="points"
+                                              positionRight="16" positionRightUnitsValue="points"
+                                              cornerRadiusTL="20" name="Lock Style" id="0:96"/>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="E6FFFFFF" name="Color"/>
+                        </Fill>
+                        <Node name="Lock Art">
+                            <Shape x="20" y="25" name="Body">
+                                <Rectangle width="19" height="13" cornerRadiusTL="3" name="Path"/>
+                                <Fill name="Fill">
+                                    <SolidColor colorValue="8C2A3550" name="Color"/>
+                                </Fill>
+                            </Shape>
+                            <Shape x="20" y="17" name="Shackle">
+                                <Rectangle width="14" height="15" cornerRadiusTL="7" cornerRadiusTR="7"
+                                           name="Path"/>
+                                <Stroke thickness="2.4" position="inside" name="Stroke">
+                                    <SolidColor colorValue="8C2A3550" name="Color"/>
+                                </Stroke>
+                            </Shape>
+                        </Node>
+                    </LayoutComponent>
+                </LayoutComponent>
+            </LayoutComponent>
+        </LayoutComponent>
+
+        <!-- Decorative background bubbles, painted behind the layout -->
+        <Shape x="1000" y="44" name="Bubble Sunny" id="0:100">
+            <Ellipse width="220" height="220" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="38FFC02E" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="36" y="738" name="Bubble Sky" id="0:101">
+            <Ellipse width="280" height="280" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="2935B5F0" name="Color"/>
+            </Fill>
+        </Shape>
+
+        <!-- Events the Flutter host listens for -->
+        <Event name="abc" id="0:140"/>
+        <Event name="numbers" id="0:141"/>
+        <Event name="words" id="0:142"/>
+        <Event name="math" id="0:143"/>
+
+        <StateMachine name="Home Machine" id="0:7">
+            <StateMachineLayer name="Ambient" id="0:120">
+                <AnyState x="0" y="-120"/>
+                <ExitState x="600" y="-120"/>
+                <EntryState>
+                    <StateTransition stateToId="0:121"/>
+                </EntryState>
+                <AnimationState x="200" y="0" animationId="0:110" id="0:121"/>
+            </StateMachineLayer>
+
+            <StateMachineLayer name="Star Pop" id="0:122">
+                <AnyState x="0" y="-120"/>
+                <ExitState x="600" y="-120"/>
+                <EntryState>
+                    <StateTransition stateToId="0:123"/>
+                </EntryState>
+                <AnimationState x="200" y="0" animationId="0:111" id="0:123">
+                    <StateTransition stateToId="0:124">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyTrigger>
+                                    <DataBindContext sourcePathIds="0:130-0:201" propertyKey="686"/>
+                                </BindablePropertyTrigger>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueTriggerComparator/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnimationState>
+                <AnimationState x="400" y="0" animationId="0:116" id="0:124">
+                    <StateTransition stateToId="0:123" enableExitTime="true"
+                                     exitTimeIsPercetange="true" exitTime="100"/>
+                </AnimationState>
+            </StateMachineLayer>
+
+            <StateMachineLayer name="Press ABC" id="0:125">
+                <AnyState x="0" y="-120"/>
+                <ExitState x="600" y="-120"/>
+                <EntryState>
+                    <StateTransition stateToId="0:126"/>
+                </EntryState>
+                <AnimationState x="200" y="0" animationId="0:111" id="0:126">
+                    <StateTransition stateToId="0:127">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyTrigger>
+                                    <DataBindContext sourcePathIds="0:130-0:202" propertyKey="686"/>
+                                </BindablePropertyTrigger>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueTriggerComparator/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnimationState>
+                <AnimationState x="400" y="0" animationId="0:112" id="0:127">
+                    <StateTransition stateToId="0:126" enableExitTime="true"
+                                     exitTimeIsPercetange="true" exitTime="100"/>
+                </AnimationState>
+            </StateMachineLayer>
+
+            <StateMachineLayer name="Press Numbers" id="0:128">
+                <AnyState x="0" y="-120"/>
+                <ExitState x="600" y="-120"/>
+                <EntryState>
+                    <StateTransition stateToId="0:129"/>
+                </EntryState>
+                <AnimationState x="200" y="0" animationId="0:111" id="0:129">
+                    <StateTransition stateToId="0:210">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyTrigger>
+                                    <DataBindContext sourcePathIds="0:130-0:203" propertyKey="686"/>
+                                </BindablePropertyTrigger>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueTriggerComparator/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnimationState>
+                <AnimationState x="400" y="0" animationId="0:113" id="0:210">
+                    <StateTransition stateToId="0:129" enableExitTime="true"
+                                     exitTimeIsPercetange="true" exitTime="100"/>
+                </AnimationState>
+            </StateMachineLayer>
+
+            <StateMachineLayer name="Press Words" id="0:211">
+                <AnyState x="0" y="-120"/>
+                <ExitState x="600" y="-120"/>
+                <EntryState>
+                    <StateTransition stateToId="0:212"/>
+                </EntryState>
+                <AnimationState x="200" y="0" animationId="0:111" id="0:212">
+                    <StateTransition stateToId="0:213">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyTrigger>
+                                    <DataBindContext sourcePathIds="0:130-0:204" propertyKey="686"/>
+                                </BindablePropertyTrigger>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueTriggerComparator/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnimationState>
+                <AnimationState x="400" y="0" animationId="0:114" id="0:213">
+                    <StateTransition stateToId="0:212" enableExitTime="true"
+                                     exitTimeIsPercetange="true" exitTime="100"/>
+                </AnimationState>
+            </StateMachineLayer>
+
+            <StateMachineLayer name="Press Math" id="0:214">
+                <AnyState x="0" y="-120"/>
+                <ExitState x="600" y="-120"/>
+                <EntryState>
+                    <StateTransition stateToId="0:215"/>
+                </EntryState>
+                <AnimationState x="200" y="0" animationId="0:111" id="0:215">
+                    <StateTransition stateToId="0:216">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyTrigger>
+                                    <DataBindContext sourcePathIds="0:130-0:205" propertyKey="686"/>
+                                </BindablePropertyTrigger>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueTriggerComparator/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnimationState>
+                <AnimationState x="400" y="0" animationId="0:115" id="0:216">
+                    <StateTransition stateToId="0:215" enableExitTime="true"
+                                     exitTimeIsPercetange="true" exitTime="100"/>
+                </AnimationState>
+            </StateMachineLayer>
+
+            <StateMachineListenerSingle targetId="0:50" listenerTypeValue="click" name="Tap ABC" id="0:150">
+                <ListenerFireEvent eventId="0:140"/>
+                <ListenerViewModelChange>
+                    <BindablePropertyTrigger>
+                        <DataBindContext sourcePathIds="0:130-0:202" propertyKey="686" direction="true"/>
+                    </BindablePropertyTrigger>
+                </ListenerViewModelChange>
+            </StateMachineListenerSingle>
+
+            <StateMachineListenerSingle targetId="0:60" listenerTypeValue="click" name="Tap Numbers" id="0:151">
+                <ListenerFireEvent eventId="0:141"/>
+                <ListenerViewModelChange>
+                    <BindablePropertyTrigger>
+                        <DataBindContext sourcePathIds="0:130-0:203" propertyKey="686" direction="true"/>
+                    </BindablePropertyTrigger>
+                </ListenerViewModelChange>
+            </StateMachineListenerSingle>
+
+            <StateMachineListenerSingle targetId="0:70" listenerTypeValue="click" name="Tap Words" id="0:152">
+                <ListenerFireEvent eventId="0:142"/>
+                <ListenerViewModelChange>
+                    <BindablePropertyTrigger>
+                        <DataBindContext sourcePathIds="0:130-0:204" propertyKey="686" direction="true"/>
+                    </BindablePropertyTrigger>
+                </ListenerViewModelChange>
+            </StateMachineListenerSingle>
+
+            <StateMachineListenerSingle targetId="0:80" listenerTypeValue="click" name="Tap Math" id="0:153">
+                <ListenerFireEvent eventId="0:143"/>
+                <ListenerViewModelChange>
+                    <BindablePropertyTrigger>
+                        <DataBindContext sourcePathIds="0:130-0:205" propertyKey="686" direction="true"/>
+                    </BindablePropertyTrigger>
+                </ListenerViewModelChange>
+            </StateMachineListenerSingle>
+        </StateMachine>
+
+        <LinearAnimation loopValue="loop" duration="240" name="Ambient" id="0:110">
+            <KeyedObject objectId="0:100">
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble value="44" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="66" frame="120" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="44" frame="240"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:101">
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble value="738" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="718" frame="120" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="738" frame="240"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:19">
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble value="0" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.14" frame="60" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0" frame="120" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-0.14" frame="180" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0" frame="240"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+
+        <LinearAnimation duration="1" name="Rest" id="0:111"/>
+
+        <LinearAnimation duration="18" name="Press ABC" id="0:112">
+            <KeyedObject objectId="0:50">
+                <KeyedProperty propertyKey="16">
+                    <KeyFrameDouble value="1" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.94" frame="4" interpolationType="linear"/>
+                    <KeyFrameDouble value="1.02" frame="10" interpolationType="linear"/>
+                    <KeyFrameDouble value="1" frame="18"/>
+                </KeyedProperty>
+                <KeyedProperty propertyKey="17">
+                    <KeyFrameDouble value="1" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.94" frame="4" interpolationType="linear"/>
+                    <KeyFrameDouble value="1.02" frame="10" interpolationType="linear"/>
+                    <KeyFrameDouble value="1" frame="18"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+
+        <LinearAnimation duration="18" name="Press Numbers" id="0:113">
+            <KeyedObject objectId="0:60">
+                <KeyedProperty propertyKey="16">
+                    <KeyFrameDouble value="1" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.94" frame="4" interpolationType="linear"/>
+                    <KeyFrameDouble value="1.02" frame="10" interpolationType="linear"/>
+                    <KeyFrameDouble value="1" frame="18"/>
+                </KeyedProperty>
+                <KeyedProperty propertyKey="17">
+                    <KeyFrameDouble value="1" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.94" frame="4" interpolationType="linear"/>
+                    <KeyFrameDouble value="1.02" frame="10" interpolationType="linear"/>
+                    <KeyFrameDouble value="1" frame="18"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+
+        <LinearAnimation duration="18" name="Press Words" id="0:114">
+            <KeyedObject objectId="0:70">
+                <KeyedProperty propertyKey="16">
+                    <KeyFrameDouble value="1" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.94" frame="4" interpolationType="linear"/>
+                    <KeyFrameDouble value="1.02" frame="10" interpolationType="linear"/>
+                    <KeyFrameDouble value="1" frame="18"/>
+                </KeyedProperty>
+                <KeyedProperty propertyKey="17">
+                    <KeyFrameDouble value="1" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.94" frame="4" interpolationType="linear"/>
+                    <KeyFrameDouble value="1.02" frame="10" interpolationType="linear"/>
+                    <KeyFrameDouble value="1" frame="18"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+
+        <LinearAnimation duration="18" name="Press Math" id="0:115">
+            <KeyedObject objectId="0:80">
+                <KeyedProperty propertyKey="16">
+                    <KeyFrameDouble value="1" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.94" frame="4" interpolationType="linear"/>
+                    <KeyFrameDouble value="1.02" frame="10" interpolationType="linear"/>
+                    <KeyFrameDouble value="1" frame="18"/>
+                </KeyedProperty>
+                <KeyedProperty propertyKey="17">
+                    <KeyFrameDouble value="1" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.94" frame="4" interpolationType="linear"/>
+                    <KeyFrameDouble value="1.02" frame="10" interpolationType="linear"/>
+                    <KeyFrameDouble value="1" frame="18"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+
+        <LinearAnimation duration="24" name="Star Pop" id="0:116">
+            <KeyedObject objectId="0:34">
+                <KeyedProperty propertyKey="16">
+                    <KeyFrameDouble value="1" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1.3" frame="8" interpolationType="linear"/>
+                    <KeyFrameDouble value="0.9" frame="16" interpolationType="linear"/>
+                    <KeyFrameDouble value="1" frame="24"/>
+                </KeyedProperty>
+                <KeyedProperty propertyKey="17">
+                    <KeyFrameDouble value="1" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1.3" frame="8" interpolationType="linear"/>
+                    <KeyFrameDouble value="0.9" frame="16" interpolationType="linear"/>
+                    <KeyFrameDouble value="1" frame="24"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+
+    <FontAsset file="Nunito.ttf" name="Nunito" id="0:170"/>
+
+    <DataConverterToString round="true" decimals="0" name="Stars To Text" id="0:171"/>
+
+    <ViewModel defaultInstanceId="0:137" name="Home" id="0:130">
+        <ViewModelPropertyNumber name="stars" id="0:200"/>
+        <ViewModelPropertyTrigger name="starPop" id="0:201"/>
+        <ViewModelPropertyTrigger name="pressAbc" id="0:202"/>
+        <ViewModelPropertyTrigger name="pressNumbers" id="0:203"/>
+        <ViewModelPropertyTrigger name="pressWords" id="0:204"/>
+        <ViewModelPropertyTrigger name="pressMath" id="0:205"/>
+
+        <ViewModelInstance exports="true" name="Default" id="0:137">
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:200"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:201"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:202"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:203"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:204"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:205"/>
+        </ViewModelInstance>
+    </ViewModel>
+</Rive>
