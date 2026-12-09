@@ -1,34 +1,37 @@
 
 workflows:
-  ios-ipa-only:
-    name: Runne iOS IPA Build
+  ios-unsigned:
+    name: Endich Endich - Unsigned iOS Build
+
     max_build_duration: 60
     instance_type: mac_mini_m2
 
-    integrations:
-      app_store_connect: codemagic
-
     environment:
-      ios_signing:
-        distribution_type: ad_hoc
-        bundle_identifier: com.example.endichEndich
-
       flutter: stable
       xcode: latest
       cocoapods: default
+
+    cache:
+      cache_paths:
+        - $HOME/.pub-cache
+        - $HOME/Library/Caches/CocoaPods
 
     scripts:
       - name: Get Flutter dependencies
         script: |
           flutter pub get
 
-      - name: Configure iOS code signing
+      - name: Build unsigned iOS application
         script: |
-          xcode-project use-profiles
+          flutter build ios --release --no-codesign
 
-      - name: Build signed IPA
+      - name: Package unsigned IPA
         script: |
-          flutter build ipa --release
+          mkdir -p build/ios/ipa
+          cd build/ios/iphoneos
+          mkdir -p Payload
+          cp -R Runner.app Payload/
+          zip -r ../ipa/EndichEndich-unsigned.ipa Payload
 
     artifacts:
       - build/ios/ipa/*.ipa
