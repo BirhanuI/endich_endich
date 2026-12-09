@@ -1,0 +1,16 @@
+
+scripts:
+  - name: Get Flutter dependencies
+    script: flutter pub get
+
+  - name: Configure iOS signing
+    script: xcode-project use-profiles
+
+  - name: Build signed IPA
+    script: |
+      flutter build ipa --release \
+        --export-options-plist=/Users/builder/export_options.plist
+
+artifacts:
+  - build/ios/ipa/*.ipa
+  - /tmp/xcodebuild_logs/*.log
