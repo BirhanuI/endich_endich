@@ -87,6 +87,10 @@ void main() {
     await tester.pump();
     await tester.tap(find.byKey(const Key('welcome_dino_mascot')));
     await tester.pump();
+    // The lion's Rive file cannot load in a plain widget test; tapping it must
+    // still be safe (the wave is queued, nothing throws).
+    await tester.tap(find.byKey(const Key('welcome_lion_mascot')));
+    await tester.pump();
     expect(tester.takeException(), isNull);
 
     await tester.tap(playButton);

@@ -8,7 +8,9 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/audio/audio_service.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../home/presentation/home_screen.dart';
+import '../../mascot/lion_mascot.dart';
 import 'widgets/welcome_backdrop.dart';
+import 'widgets/welcome_details.dart';
 import 'widgets/welcome_glyphs.dart';
 import 'widgets/welcome_mascots.dart';
 import 'widgets/welcome_play_button.dart';
@@ -25,10 +27,37 @@ class WelcomeScreen extends ConsumerStatefulWidget {
   ConsumerState<WelcomeScreen> createState() => _WelcomeScreenState();
 }
 
+/// Stacks a mascot above its ground shadow, tucking the shadow up under the
+/// mascot's feet by [lift].
+class _Grounded extends StatelessWidget {
+  const _Grounded({
+    required this.child,
+    required this.shadow,
+    required this.lift,
+  });
+
+  final Widget child;
+  final Widget shadow;
+  final double lift;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: <Widget>[
+        child,
+        Transform.translate(offset: Offset(0, -lift), child: shadow),
+        SizedBox(height: lift * 0.4),
+      ],
+    );
+  }
+}
+
 class _WelcomeScreenState extends ConsumerState<WelcomeScreen>
     with TickerProviderStateMixin {
   late final AnimationController _entrance;
   late final AnimationController _ambient;
+  final LionMascotController _lion = LionMascotController();
   bool _launched = false;
   bool _reduceMotion = false;
 
@@ -39,6 +68,10 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen>
       vsync: this,
       duration: const Duration(milliseconds: 2400),
     )..forward();
+    // The lion waves hello once everything else has popped in.
+    _entrance.addStatusListener((status) {
+      if (status == AnimationStatus.completed && !_reduceMotion) _lion.wave();
+    });
     _ambient = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 12),
@@ -81,6 +114,11 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen>
     unawaited(HapticFeedback.selectionClick());
   }
 
+  void _greetLion() {
+    _greetMascot();
+    _lion.wave();
+  }
+
   Route<void> _homeRoute() {
     final reduceMotion = MediaQuery.disableAnimationsOf(context);
     return PageRouteBuilder<void>(
@@ -120,6 +158,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen>
           final titleFont = (shortest * 0.2).clamp(40.0, 150.0);
           final starSize = (shortest * 0.28).clamp(92.0, 225.0);
           final dinoSize = starSize * 1.12;
+          final lionSize = starSize * 1.7;
           final glyphFont = (shortest * 0.052).clamp(20.0, 46.0);
           final buttonScale = (shortest / 650).clamp(0.82, 1.25);
 
@@ -168,26 +207,66 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen>
                               mainAxisSize: MainAxisSize.min,
                               crossAxisAlignment: CrossAxisAlignment.end,
                               children: <Widget>[
-                                StarMascot(
-                                  key: const Key('welcome_star_mascot'),
-                                  size: starSize,
-                                  entrance: _entrance,
-                                  ambient: _ambient,
-                                  entranceStart: 0.5,
-                                  onTap: _greetMascot,
-                                  reduceMotion: _reduceMotion,
-                                  phase: 0.0,
+                                _Grounded(
+                                  shadow: MascotGroundShadow(
+                                    width: starSize,
+                                    entrance: _entrance,
+                                    ambient: _ambient,
+                                    entranceStart: 0.5,
+                                    reduceMotion: _reduceMotion,
+                                  ),
+                                  lift: starSize * 0.05,
+                                  child: StarMascot(
+                                    key: const Key('welcome_star_mascot'),
+                                    size: starSize,
+                                    entrance: _entrance,
+                                    ambient: _ambient,
+                                    entranceStart: 0.5,
+                                    onTap: _greetMascot,
+                                    reduceMotion: _reduceMotion,
+                                    phase: 0.0,
+                                  ),
                                 ),
-                                SizedBox(width: starSize * 0.2),
-                                DinoMascot(
-                                  key: const Key('welcome_dino_mascot'),
-                                  size: dinoSize,
-                                  entrance: _entrance,
-                                  ambient: _ambient,
-                                  entranceStart: 0.56,
-                                  onTap: _greetMascot,
-                                  reduceMotion: _reduceMotion,
-                                  phase: 1.8,
+                                SizedBox(width: starSize * 0.1),
+                                // The lion is the hero in the middle. Its
+                                // artboard carries its own ground shadow and
+                                // some empty margin below the feet, so nudge it
+                                // down to share the others' baseline.
+                                Transform.translate(
+                                  offset: Offset(0, lionSize * 0.07),
+                                  child: LionGuide(
+                                    key: const Key('welcome_lion_mascot'),
+                                    size: lionSize,
+                                    entrance: _entrance,
+                                    ambient: _ambient,
+                                    entranceStart: 0.44,
+                                    onTap: _greetLion,
+                                    reduceMotion: _reduceMotion,
+                                    controller: _lion,
+                                    phase: 0.9,
+                                  ),
+                                ),
+                                SizedBox(width: starSize * 0.1),
+                                _Grounded(
+                                  shadow: MascotGroundShadow(
+                                    width: dinoSize,
+                                    entrance: _entrance,
+                                    ambient: _ambient,
+                                    entranceStart: 0.56,
+                                    reduceMotion: _reduceMotion,
+                                    phase: 1.8,
+                                  ),
+                                  lift: dinoSize * 0.05,
+                                  child: DinoMascot(
+                                    key: const Key('welcome_dino_mascot'),
+                                    size: dinoSize,
+                                    entrance: _entrance,
+                                    ambient: _ambient,
+                                    entranceStart: 0.56,
+                                    onTap: _greetMascot,
+                                    reduceMotion: _reduceMotion,
+                                    phase: 1.8,
+                                  ),
                                 ),
                               ],
                             ),
@@ -200,12 +279,27 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen>
                           alignment: Alignment.topCenter,
                           child: Padding(
                             padding: EdgeInsets.only(top: height * 0.045),
-                            child: WelcomePlayButton(
-                              entrance: _entrance,
-                              ambient: _ambient,
-                              onTap: _startPlaying,
-                              scale: buttonScale,
-                              reduceMotion: _reduceMotion,
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: <Widget>[
+                                  WelcomePlayButton(
+                                    entrance: _entrance,
+                                    ambient: _ambient,
+                                    onTap: _startPlaying,
+                                    scale: buttonScale,
+                                    reduceMotion: _reduceMotion,
+                                  ),
+                                  if (height >= 480) ...<Widget>[
+                                    SizedBox(height: 18 * buttonScale),
+                                    WelcomeTagline(
+                                      entrance: _entrance,
+                                      scale: buttonScale,
+                                    ),
+                                  ],
+                                ],
+                              ),
                             ),
                           ),
                         ),

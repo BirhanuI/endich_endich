@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/app_colors.dart';
+import '../../../mascot/lion_mascot.dart';
 
 /// A smiling star guide that pops in, blinks and reacts when tapped.
 class StarMascot extends StatelessWidget {
@@ -493,6 +494,55 @@ class _DinoPainter extends CustomPainter {
       oldDelegate.wave != wave ||
       oldDelegate.reaction != reaction ||
       oldDelegate.blink != blink;
+}
+
+/// The Rive-animated lion guide, with the same pop-in and tap-to-greet
+/// behaviour as the other welcome mascots.
+///
+/// The lion animates itself (breathing, blinking, tail); [controller] lets the
+/// screen make it wave. Until `lion.riv` loads, it takes up its space but draws
+/// nothing, so the layout never jumps.
+class LionGuide extends StatelessWidget {
+  const LionGuide({
+    super.key,
+    required this.size,
+    required this.entrance,
+    required this.ambient,
+    required this.entranceStart,
+    required this.onTap,
+    required this.reduceMotion,
+    required this.controller,
+    this.phase = 0,
+  });
+
+  /// Height of the lion's box; its width follows the artboard's 5:6 shape.
+  final double size;
+  final Animation<double> entrance;
+  final Animation<double> ambient;
+  final double entranceStart;
+  final VoidCallback? onTap;
+  final bool reduceMotion;
+  final double phase;
+  final LionMascotController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    return _MascotInteraction(
+      size: size,
+      entrance: entrance,
+      ambient: ambient,
+      entranceStart: entranceStart,
+      onTap: onTap,
+      reduceMotion: reduceMotion,
+      phase: phase,
+      label: 'Say hello to the friendly lion',
+      builder: (context, reaction, blink) => SizedBox(
+        width: size * 5 / 6,
+        height: size,
+        child: ExcludeSemantics(child: LionMascot(controller: controller)),
+      ),
+    );
+  }
 }
 
 /// Shared entrance, idle float, blink timing and tap-to-greet behavior.

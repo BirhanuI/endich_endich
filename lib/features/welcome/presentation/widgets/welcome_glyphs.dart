@@ -41,17 +41,17 @@ class WelcomeGlyphs extends StatelessWidget {
     _GlyphSpec('2', Alignment(0.86, 0.06), Color(0xFF8C6BFF), 0.92, 1.9, -0.10),
     _GlyphSpec('3', Alignment(0.56, 0.34), Color(0xFFF45DA6), 1.05, 3.1, 0.08),
     _GlyphSpec('+', Alignment(0.04, -0.34), Color(0xFF3FCB6E), 1.0, 2.0, 0.16),
-    _GlyphSpec('=', Alignment(0.42, -0.28), Color(0xFFFF5A4E), 0.9, 4.0, -0.12),
-    _GlyphSpec('★', Alignment(0.66, -0.38), Color(0xFFFFC02E), 1.0, 5.2, 0.20),
+    _GlyphSpec('=', Alignment(0.90, 0.34), Color(0xFFFF5A4E), 0.9, 4.0, -0.12),
+    _GlyphSpec('★', Alignment(0.74, 0.58), Color(0xFFFFC02E), 1.0, 5.2, 0.20),
     _GlyphSpec(
       '♥',
-      Alignment(-0.52, -0.30),
+      Alignment(-0.90, 0.40),
       Color(0xFFF45DA6),
       0.9,
       3.6,
       -0.16,
     ),
-    _GlyphSpec('★', Alignment(-0.30, 0.42), Color(0xFFFFC02E), 0.72, 4.6, 0.24),
+    _GlyphSpec('★', Alignment(-0.66, 0.58), Color(0xFFFFC02E), 0.72, 4.6, 0.24),
     _GlyphSpec('+', Alignment(0.88, -0.32), Color(0xFF35B5F0), 0.8, 5.8, -0.20),
   ];
 

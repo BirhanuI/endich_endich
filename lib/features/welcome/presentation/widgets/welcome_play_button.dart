@@ -53,7 +53,14 @@ class _WelcomePlayButtonState extends State<WelcomePlayButton> {
         final glow = widget.reduceMotion
             ? 0.55
             : 0.5 + 0.5 * math.sin(widget.ambient.value * math.pi * 2);
-        final scale = pop.value.clamp(0.0, 1.15);
+        // A gentle heartbeat invites a tap while the screen is idle.
+        final pulse = widget.reduceMotion
+            ? 1.0
+            : 1 +
+                  0.025 *
+                      math.sin(widget.ambient.value * math.pi * 2 * 4) *
+                      widget.entrance.value;
+        final scale = pop.value.clamp(0.0, 1.15) * pulse;
         final fontSize = 34.0 * widget.scale;
 
         return Opacity(

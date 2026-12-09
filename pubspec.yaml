@@ -27,6 +27,7 @@ flutter:
   assets:
     - assets/rive/home.riv
     - assets/rive/star_pop.riv
+    - assets/rive/lion.riv
 
   # Voice and SFX are disabled by default so the MVP runs without media files.
   # To turn them on:
